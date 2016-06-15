@@ -95,3 +95,78 @@ User overrides this method to get details for a song from raw html in followinf 
 * `raw_html` : Raw HTML of song page.
 
 
+### class `CrawlerType1`  
+Base Class : `BaseCrawler`  
+Crawer for Az Lyrics.
+#### Methods
+
+##### `CrawlerType1(self, name, start_url, list_of_url, number_of_threads)`  
+Constructor of the class.
+**Arguments -**  
+Same as that for `CrawlerType0`.
+
+
+##### `run(self)`
+Same as that for `CrawlerType0`.
+
+
+##### `threader(self, thread_id)`
+Same as that for `CrawlerType0`.
+
+
+##### `get_artists(self, thread_id, url)`
+Method called from threader if task type is to get artists from a page. Gets artists from a page and puts each of them back in the `task_queue`.  
+**Arguments -**  
+As usual.
+
+
+##### `get_artist_albums(self, thread_id, url, artist)`  
+Method called from threader if task type is to get songs for an artist. Gets all songs for an artist and their details, storing them in database.  
+**Arguments -**  
+As usual.
+
+
+
+
+##### `get_artists_with_url(self, raw_html)`
+User overrides this method to get artists with URLs in following format -
+```python
+[
+    ('link1', 'artist1'),
+    ('link2', 'artist2'),
+]
+```
+**Arguments -**  
+As usual.
+
+
+
+
+##### `get_albums_with_songs(self, raw_html)`
+User overrides this method to get albums for an artist with all songs in it from artist's page in following format -
+```python
+[
+   (
+        'album1',
+        [
+            ('url1', 'song1'),
+            ('url2', 'song2')
+        ]
+    ),
+    (
+        'album2',
+        [
+            ('url3', 'song3'),
+            ('url4', 'song4')
+        ]
+    )
+]
+```
+**Arguemts -**  
+As usual.
+
+
+##### `get_song_details(self, song_html)`
+User overrides this method to get lyrics for the from raw HTML of the song.  
+**Arguments -**  
+As usual.

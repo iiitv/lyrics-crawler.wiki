@@ -170,3 +170,99 @@ As usual.
 User overrides this method to get lyrics for the from raw HTML of the song.  
 **Arguments -**  
 As usual.
+
+
+### class `CrawlerType2`  
+Base class : `BaseCrawler`  
+Crawler for website Metro Lyrics.
+
+#### Methods  
+
+##### `CrawlerType2(self, name, start_url, list_of_urls, number_of_threads)`
+Constructor for the class.  
+**Arguments -**  
+As usual.
+
+
+##### `run(self)`
+Same as that for `CrawlerType0`.
+
+
+##### `threader(self, thread_id)`
+Same as that for `CrawlerType0`.
+
+
+##### `get_artists(self, thread_id, url)`
+Same as that for `CrawlerType1`.
+
+
+##### `get_artist(self, thread_id, url, artist)`
+Method called by threader when task type is to get artist songs. Gets all the songs for an artist and put each of them in the `task_queue`.
+**Arguments -**  
+As usual.
+
+
+##### `get_songs_from_page(self, thread_id, url, artist)`
+Method called by threader when task type is to get songs from an artist page.  
+**Arguments -**  
+As usual.
+
+
+##### `get_song(self, thread_id, url, song, artist)`
+Method called by threader to get song details.  
+**Arguments -**
+As usual.
+
+
+##### `get_song_details(self, raw_html)`
+User overrides this metho to get song details from raw HTML in following format - 
+```python
+(
+    'album',
+    'lyrics',
+    [
+        'lyricist1',
+        'lyricist2'
+    ],
+    [
+        'other_artist1',
+        'other_artist2',
+    ]
+)
+```
+**Arguments -**  
+As usual.
+
+
+##### `get_artist_with_url(self, raw_html)`
+User overrides this method to get artists with URLs from a page in following format -
+```python
+[
+    ('url1', 'artist1'),
+    ('url2', 'artist2')
+]
+```
+**Argumets -**  
+As usual.
+
+
+### `get_pages_for_artist(self, raw_html)`
+User overrides this method to get all pages that contains songs by an artist in following format -
+```python
+[
+    'url1',
+    'url2'
+]
+```
+**Arguments -**  
+As usual.
+
+
+##### `get_songs(self, raw_html)`
+User overrides this method to get list of songs with URLs in following format -
+```python
+[
+    ('url1', 'song1'),
+    ('url2', 'song2'),
+]
+```

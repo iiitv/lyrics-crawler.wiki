@@ -266,3 +266,5 @@ User overrides this method to get list of songs with URLs in following format -
     ('url2', 'song2'),
 ]
 ```
+**Arguments -**  
+As usual.
